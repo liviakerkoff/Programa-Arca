@@ -1,0 +1,100 @@
+/* ===== ARCA Design System — Variables ===== */
+:root {
+  /* Brand Colors */
+  --color-primary: #F5A623;
+  --color-primary-dark: #E09418;
+  --color-primary-light: #FDD98A;
+  --color-primary-bg: #FFF5E6;
+  --color-secondary: #3D3D3D;
+  --color-secondary-dark: #222222;
+
+  /* State Colors */
+  --color-success: #4CAF50;
+  --color-warning: #FFC107;
+  --color-danger: #E74C3C;
+  --color-info: #2196F3;
+  --color-pending: #FF9800;
+
+  /* Status badges */
+  --color-disponivel: #4CAF50;
+  --color-em-analise: #FF9800;
+  --color-aprovado: #2196F3;
+  --color-reprovado: #E74C3C;
+  --color-adotado: #9C27B0;
+
+  /* Neutral */
+  --color-white: #FFFFFF;
+  --color-bg: #FFFAF2;
+  --color-surface: #FFFFFF;
+  --color-border: #F0E0C8;
+  --color-text: #3D3D3D;
+  --color-text-muted: #888888;
+  --color-text-light: #BBBBBB;
+
+  /* Black scale */
+  --color-black-1: #111111;
+  --color-black-2: #333333;
+  --color-black-3: #666666;
+
+  /* Other accent */
+  --color-purple: #9C27B0;
+  --color-teal: #009688;
+  --color-orange-red: #FF5722;
+
+  /* Typography */
+  --font-display: 'Fredoka One', cursive;
+  --font-body: 'Inter', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Type Scale */
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 30px;
+  --text-2xl: 40px;
+  --text-3xl: 50px;
+
+  /* Heading scale */
+  --h1: 60px;
+  --h2: 40px;
+  --h3: 30px;
+  --h4: 20px;
+  --h5: 16px;
+  --h6: 12px;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 30px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(245, 166, 35, 0.12);
+  --shadow-md: 0 4px 20px rgba(245, 166, 35, 0.18);
+  --shadow-lg: 0 8px 40px rgba(245, 166, 35, 0.22);
+  --shadow-card: 0 2px 16px rgba(0,0,0,0.08);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
+
+  /* Layout */
+  --max-width: 1200px;
+  --nav-height: 64px;
+  --sidebar-width: 220px;
+}

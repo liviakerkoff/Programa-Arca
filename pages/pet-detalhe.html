@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet — ARCA</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <style>
+    .breadcrumb {
+      padding: var(--space-md) 0;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .breadcrumb a { color: var(--color-primary); }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    .pet-detail-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 var(--space-xl) var(--space-3xl);
+    }
+
+    .pet-card-detail {
+      background: var(--color-surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+    }
+
+    .pet-card-left {
+      background: linear-gradient(160deg, var(--color-primary-bg), #FFF0D0);
+      padding: var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .pet-avatar-lg {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--color-primary);
+      background: white;
+    }
+    .pet-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pet-name-lg {
+      font-family: var(--font-display);
+      font-size: var(--h3);
+      color: var(--color-secondary-dark);
+    }
+
+    .pet-card-right {
+      padding: var(--space-2xl);
+    }
+
+    .pet-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-lg);
+    }
+
+    .pet-registered {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+
+    .pet-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .pet-spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pet-spec-label {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pet-spec-value {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-secondary-dark);
+    }
+
+    .pet-needs-box {
+      background: var(--color-primary-bg);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-left: 4px solid var(--color-primary);
+    }
+
+    .pet-needs-box h4 {
+      font-size: var(--text-base);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .pet-needs-box ul {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pet-needs-box li {
+      font-size: var(--text-sm);
+      color: var(--color-text);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .pet-needs-box li::before {
+      content: '•';
+      color: var(--color-primary);
+      font-weight: bold;
+    }
+
+    @media (max-width: 640px) {
+      .pet-card-detail { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <a href="../index.html"><span class="logo-text">AR🐾A</span></a>
+  </div>
+  <div class="navbar-menu">
+    <a href="adocao.html" class="active">🐾 Adoção</a>
+    <a href="cuidados.html">🏥 Cuidados e atendimentos</a>
+    <a href="contato.html">📞 Contato</a>
+    <a href="quem-somos.html">🏠 Quem somos</a>
+  </div>
+  <div class="navbar-right">
+    <div class="navbar-avatar" id="navbar-avatar">
+      <div class="navbar-avatar-placeholder">👤</div>
+    </div>
+  </div>
+</nav>
+
+<div class="pet-detail-wrapper">
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="adocao.html">← Voltar para adoção</a>
+  </div>
+
+  <!-- Pet detail card -->
+  <div class="pet-card-detail card" id="pet-detail-card">
+    <div class="pet-card-left">
+      <div class="pet-avatar-lg">
+        <img id="pet-img" src="" alt="">
+      </div>
+      <div class="pet-name-lg" id="pet-name">—</div>
+    </div>
+    <div class="pet-card-right">
+      <div class="pet-meta-top">
+        <span id="pet-status-badge"></span>
+        <span class="pet-registered" id="pet-registered"></span>
+      </div>
+      <div class="pet-specs" id="pet-specs"></div>
+      <div class="pet-needs-box" id="pet-needs"></div>
+      <button class="btn btn-primary btn-lg" onclick="requestAdoption()">
+        Quero adotar! 🐾
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de confirmação adoção -->
+<div class="modal-overlay" id="modal-adopt">
+  <div class="modal">
+    <div class="modal-icon">🐾</div>
+    <h3>Confirmar solicitação?</h3>
+    <p id="modal-adopt-text">Você está solicitando a adoção de <strong></strong>. Após confirmar, nossa equipe entrará em contato.</p>
+    <div style="background:var(--color-primary-bg);border-radius:var(--radius-md);padding:var(--space-md);margin-bottom:var(--space-lg);display:flex;align-items:center;gap:var(--space-sm)">
+      <div class="pet-inline-avatar" id="modal-pet-avatar" style="width:48px;height:48px">
+        <img src="" id="modal-pet-img" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+      </div>
+      <div>
+        <div class="pet-inline-name" id="modal-pet-name"></div>
+        <div class="pet-inline-meta" id="modal-pet-meta"></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('modal-adopt')">Cancelar</button>
+      <button class="btn btn-primary" onclick="confirmAdoption()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de login necessário -->
+<div class="modal-overlay" id="modal-login-needed">
+  <div class="modal">
+    <div class="modal-icon">🔒</div>
+    <h3>Faça login para adotar</h3>
+    <p>Para solicitar a adoção de um pet, você precisa ter uma conta na ARCA.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('modal-login-needed')">Cancelar</button>
+      <button class="btn btn-primary" onclick="window.location.href='login.html'">Fazer login</button>
+    </div>
+    <a href="cadastro.html" style="display:block;margin-top:var(--space-md);font-size:var(--text-sm);color:var(--color-primary)">Não tem conta? Cadastre-se</a>
+  </div>
+</div>
+
+<!-- Modal de sucesso -->
+<div class="modal-overlay" id="modal-success">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <h3>Solicitação enviada!</h3>
+    <p>Sua solicitação de adoção foi enviada com sucesso! Nossa equipe entrará em contato em breve.</p>
+    <div style="background:var(--color-primary-bg);border-radius:var(--radius-md);padding:var(--space-md);margin-bottom:var(--space-lg);display:flex;align-items:center;gap:var(--space-sm)">
+      <div id="success-pet-info"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="window.location.href='adocao.html'">Ver mais pets</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="../assets/js/main.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const petId = parseInt(params.get('id'));
+  const pet = PETS_DATA.find(p => p.id === petId) || PETS_DATA[0];
+
+  // Render pet detail
+  document.title = `${pet.name} — ARCA`;
+  document.getElementById('pet-img').src = `../${pet.image}`;
+  document.getElementById('pet-img').alt = pet.name;
+  document.getElementById('pet-name').textContent = pet.name;
+  document.getElementById('pet-status-badge').innerHTML = statusBadge(pet.status);
+  document.getElementById('pet-registered').textContent = `Cadastrado em ${pet.registered}`;
+
+  document.getElementById('pet-specs').innerHTML = `
+    <div class="pet-spec-item"><span class="pet-spec-label">Idade</span><span class="pet-spec-value">${pet.age}</span></div>
+    <div class="pet-spec-item"><span class="pet-spec-label">Raça</span><span class="pet-spec-value">${pet.breed}</span></div>
+    <div class="pet-spec-item"><span class="pet-spec-label">Porte</span><span class="pet-spec-value">${pet.size}</span></div>
+    <div class="pet-spec-item"><span class="pet-spec-label">Peso</span><span class="pet-spec-value">${pet.weight}</span></div>
+    <div class="pet-spec-item"><span class="pet-spec-label">Cor</span><span class="pet-spec-value">${pet.color}</span></div>
+    <div class="pet-spec-item"><span class="pet-spec-label">Personalidade</span><span class="pet-spec-value" style="font-size:var(--text-sm)">${pet.personality}</span></div>
+  `;
+
+  document.getElementById('pet-needs').innerHTML = `
+    <h4>🐾 ${pet.name} precisa de:</h4>
+    <ul>${pet.needs.map(n => `<li>${n}</li>`).join('')}</ul>
+  `;
+
+  function requestAdoption() {
+    const user = getLoggedUser();
+    if (!user) { openModal('modal-login-needed'); return; }
+    document.getElementById('modal-pet-img').src = `../${pet.image}`;
+    document.getElementById('modal-pet-name').textContent = pet.name;
+    document.getElementById('modal-pet-meta').textContent = `${pet.breed} · ${pet.size} · ${pet.age}`;
+    document.getElementById('modal-adopt-text').innerHTML = `Você está solicitando a adoção de <strong>${pet.name}</strong>. Após confirmar, nossa equipe entrará em contato.`;
+    openModal('modal-adopt');
+  }
+
+  function confirmAdoption() {
+    closeModal('modal-adopt');
+    document.getElementById('success-pet-info').innerHTML = `
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="../${pet.image}" style="width:48px;height:48px;border-radius:50%;object-fit:cover">
+        <div>
+          <div style="font-weight:bold">${pet.name}</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted)">${pet.breed} · ${pet.size} · ${pet.age}</div>
+        </div>
+      </div>
+    `;
+    openModal('modal-success');
+  }
+</script>
+</body>
+</html>

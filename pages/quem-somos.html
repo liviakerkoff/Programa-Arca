@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quem Somos — ARCA</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--color-bg) 0%, #FFF0D0 100%);
+      padding: var(--space-3xl) 0;
+      text-align: center;
+    }
+    .page-hero h1 { font-family: var(--font-display); font-size: var(--h1); color: var(--color-secondary-dark); margin-bottom: var(--space-md); }
+    .page-hero p { color: var(--color-text-muted); font-size: var(--text-lg); max-width: 600px; margin: 0 auto; }
+
+    .about-section { padding: var(--space-3xl) 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3xl); align-items: center; }
+    .about-img-box { background: var(--color-primary-light); border-radius: var(--radius-xl); padding: var(--space-2xl); text-align: center; font-size: 120px; }
+    .about-text h2 { font-family: var(--font-display); font-size: var(--h2); color: var(--color-secondary-dark); margin-bottom: var(--space-lg); }
+    .about-text p { color: var(--color-text-muted); line-height: 1.8; margin-bottom: var(--space-md); }
+    .highlight-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--color-primary-light); color: var(--color-secondary-dark); padding: 6px 16px; border-radius: var(--radius-full); font-size: var(--text-sm); font-weight: var(--font-weight-bold); margin-bottom: var(--space-lg); }
+
+    .mission-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl); margin-top: var(--space-2xl); }
+    .mission-card { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-xl); text-align: center; transition: box-shadow var(--transition-base); }
+    .mission-card:hover { box-shadow: var(--shadow-md); }
+    .mission-icon { font-size: 48px; margin-bottom: var(--space-md); display: block; }
+    .mission-card h3 { font-family: var(--font-display); font-size: var(--h4); color: var(--color-secondary-dark); margin-bottom: var(--space-sm); }
+    .mission-card p { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.7; }
+
+    .team-section { background: var(--color-bg); padding: var(--space-3xl) 0; }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-xl); margin-top: var(--space-2xl); }
+    .team-card { background: var(--color-white); border-radius: var(--radius-xl); padding: var(--space-xl); text-align: center; border: 1px solid var(--color-border); }
+    .team-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--color-primary-light); display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto var(--space-md); }
+    .team-card h4 { font-family: var(--font-display); font-size: var(--h5); color: var(--color-secondary-dark); margin-bottom: 4px; }
+    .team-card p { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+    .numbers-section { padding: var(--space-3xl) 0; }
+    .numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-xl); }
+    .number-card { text-align: center; padding: var(--space-xl); background: var(--color-primary); border-radius: var(--radius-xl); color: var(--color-white); }
+    .number-card h2 { font-family: var(--font-display); font-size: 48px; margin-bottom: var(--space-sm); }
+    .number-card p { font-size: var(--text-sm); opacity: 0.9; }
+
+    .partners-section { background: var(--color-bg); padding: var(--space-3xl) 0; }
+    .partners-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-lg); margin-top: var(--space-2xl); }
+    .partner-card { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-xl); text-align: center; }
+    .partner-icon { font-size: 40px; margin-bottom: var(--space-sm); display: block; }
+    .partner-card h4 { font-size: var(--text-sm); font-weight: var(--font-weight-bold); color: var(--color-secondary-dark); }
+
+    @media (max-width: 768px) {
+      .about-grid, .mission-grid, .team-grid, .numbers-grid, .partners-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-brand">
+    <a href="../index.html">
+      <span class="logo-text">AR<span style="color:var(--color-secondary-dark)">🐾</span>A</span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <a href="adocao.html">🐾 Adoção</a>
+    <a href="cuidados.html">🏥 Cuidados e atendimentos</a>
+    <a href="contato.html">📞 Contato</a>
+    <a href="quem-somos.html" class="nav-active">🏠 Quem somos</a>
+  </div>
+  <div class="navbar-right">
+    <div class="navbar-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Buscar...">
+    </div>
+    <div class="navbar-pets-icons" id="pets-nav-icons"></div>
+    <div class="navbar-avatar" id="navbar-avatar">
+      <div class="navbar-avatar-placeholder">👤</div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="highlight-pill" style="margin: 0 auto var(--space-lg)">🏠 Nossa história</div>
+    <h1>Quem somos nós 🐾</h1>
+    <p>Somos um programa municipal dedicado a resgatar, cuidar e encontrar lares amorosos para cães e gatos em situação de vulnerabilidade em Serra/ES.</p>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-box">🐕🐈</div>
+      <div class="about-text">
+        <div class="highlight-pill">💛 Nossa missão</div>
+        <h2>Animais Resgatados, Cuidados e Acolhidos</h2>
+        <p>O Programa ARCA nasceu da necessidade de criar um sistema organizado e humano para lidar com os animais em situação de rua e abandono na cidade de Serra, ES.</p>
+        <p>Trabalhamos com uma rede de voluntários, veterinários parceiros e funcionários municipais para garantir que cada animal receba os cuidados necessários antes de ir para um novo lar.</p>
+        <p>Nosso processo de adoção é criterioso e responsável: analisamos o perfil dos candidatos, realizamos entrevistas e acompanhamos o período de adaptação do animal.</p>
+        <a href="adocao.html" class="btn btn-primary">Ver animais disponíveis 🐾</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="section" style="background: var(--color-bg);">
+  <div class="container">
+    <div class="text-center">
+      <h2 style="font-family:var(--font-display);font-size:var(--h2);color:var(--color-secondary-dark)">Nossos valores</h2>
+      <p style="color:var(--color-text-muted);margin-top:var(--space-sm)">O que guia cada decisão que tomamos</p>
+    </div>
+    <div class="mission-grid">
+      <div class="mission-card">
+        <span class="mission-icon">💛</span>
+        <h3>Amor animal</h3>
+        <p>Cada animal é tratado com carinho, respeito e dignidade, independente da sua situação.</p>
+      </div>
+      <div class="mission-card">
+        <span class="mission-icon">🔍</span>
+        <h3>Transparência</h3>
+        <p>Processos claros, comunicação aberta e prestação de contas à comunidade de Serra.</p>
+      </div>
+      <div class="mission-card">
+        <span class="mission-icon">🤝</span>
+        <h3>Responsabilidade</h3>
+        <p>Adoção consciente e responsável, com acompanhamento pós-adoção e suporte contínuo.</p>
+      </div>
+      <div class="mission-card">
+        <span class="mission-icon">🌱</span>
+        <h3>Sustentabilidade</h3>
+        <p>Práticas sustentáveis e rede de parceiros que garantem a continuidade do programa.</p>
+      </div>
+      <div class="mission-card">
+        <span class="mission-icon">👥</span>
+        <h3>Comunidade</h3>
+        <p>Envolvimento da sociedade civil, voluntários e empresas locais em cada etapa.</p>
+      </div>
+      <div class="mission-card">
+        <span class="mission-icon">🏥</span>
+        <h3>Saúde animal</h3>
+        <p>Vacinação, castração e atendimento veterinário garantidos antes de cada adoção.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<section class="numbers-section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:var(--space-2xl)">
+      <h2 style="font-family:var(--font-display);font-size:var(--h2);color:var(--color-secondary-dark)">ARCA em números</h2>
+    </div>
+    <div class="numbers-grid">
+      <div class="number-card">
+        <h2>+240</h2>
+        <p>Animais resgatados desde o início do programa</p>
+      </div>
+      <div class="number-card">
+        <h2>+180</h2>
+        <p>Adoções realizadas com sucesso</p>
+      </div>
+      <div class="number-card">
+        <h2>50+</h2>
+        <p>Voluntários ativos na rede de apoio</p>
+      </div>
+      <div class="number-card">
+        <h2>12</h2>
+        <p>Animais disponíveis para adoção agora</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section class="team-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 style="font-family:var(--font-display);font-size:var(--h2);color:var(--color-secondary-dark)">Nossa equipe</h2>
+      <p style="color:var(--color-text-muted);margin-top:var(--space-sm)">As pessoas por trás do programa ARCA</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👩</div>
+        <h4>Ana Paula</h4>
+        <p>Coordenadora do Programa</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨</div>
+        <h4>Carlos Silva</h4>
+        <p>Veterinário Chefe</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩</div>
+        <h4>Maria Santos</h4>
+        <p>Assistente Social</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨</div>
+        <h4>João Farias</h4>
+        <p>Gestor de Adoções</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCEIROS -->
+<section class="partners-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 style="font-family:var(--font-display);font-size:var(--h2);color:var(--color-secondary-dark)">Nossos parceiros</h2>
+      <p style="color:var(--color-text-muted);margin-top:var(--space-sm)">Quem torna tudo isso possível</p>
+    </div>
+    <div class="partners-grid">
+      <div class="partner-card">
+        <span class="partner-icon">🏥</span>
+        <h4>Clínica VetSerra</h4>
+      </div>
+      <div class="partner-card">
+        <span class="partner-icon">🏛️</span>
+        <h4>Prefeitura da Serra</h4>
+      </div>
+      <div class="partner-card">
+        <span class="partner-icon">🐾</span>
+        <h4>ONG Patas Livres</h4>
+      </div>
+      <div class="partner-card">
+        <span class="partner-icon">🛒</span>
+        <h4>PetShop Amigo</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Faça parte da nossa história 🐾</h2>
+  <p>Adote, seja voluntário ou apoie o programa ARCA de outras formas</p>
+  <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap">
+    <a href="adocao.html" class="btn btn-secondary btn-lg">Adotar um pet</a>
+    <a href="contato.html" class="btn btn-secondary btn-lg">Ser voluntário</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span style="font-family:var(--font-display);font-size:32px;color:var(--color-secondary-dark)">AR🐾A</span>
+      <p style="font-size:var(--text-xs);color:var(--color-secondary);margin-top:8px;line-height:1.5">
+        Animais Resgatados,<br>Cuidados e Acolhidos<br>
+        <strong>Prefeitura da Serra</strong>
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <a href="#">Suporte à Serra</a>
+      <a href="#">Blog pet Nino</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <p>(27) 00000-0000</p>
+      <p>(27) 00000-0000</p>
+    </div>
+    <div class="footer-col">
+      <h4>Parceiros e patrocinadores</h4>
+      <a href="#">Clínica Veterinária</a>
+      <a href="#">Outros parceiros</a>
+    </div>
+    <div class="footer-col">
+      <h4>Localização</h4>
+      <p>R. Fictícia, nº 1000 – Serra, ES</p>
+    </div>
+    <div class="footer-social">
+      <div class="footer-social-icon">📘</div>
+      <div class="footer-social-icon">📷</div>
+      <div class="footer-social-icon">🐦</div>
+      <div class="footer-social-icon">▶️</div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

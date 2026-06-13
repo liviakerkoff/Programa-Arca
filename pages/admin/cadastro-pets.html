@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar Pet — Admin ARCA</title>
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+  <style>
+    .pet-reg-form {
+      background: var(--color-surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-2xl);
+      max-width: 820px;
+    }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-md); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-header">
+      <div><div class="admin-sidebar-brand">AR🐾A</div><div class="admin-sidebar-subtitle">Painel Administrativo</div></div>
+    </div>
+    <div class="admin-greeting">Olá, <strong>Administrador</strong></div>
+    <nav class="admin-nav">
+      <div class="admin-nav-section">Gestão</div>
+      <a href="dashboard.html" class="admin-nav-item"><span class="nav-icon">🏠</span> Home</a>
+      <a href="solicitacoes.html" class="admin-nav-item"><span class="nav-icon">📋</span> Solicitações</a>
+      <a href="cadastro-pets.html" class="admin-nav-item active"><span class="nav-icon">🐾</span> Cadastro dos pets</a>
+      <a href="lista-pets.html" class="admin-nav-item"><span class="nav-icon">📋</span> Lista de pets</a>
+      <a href="usuarios.html" class="admin-nav-item"><span class="nav-icon">👥</span> Usuários</a>
+      <a href="#" class="admin-nav-item" onclick="logout();window.location.href='../login.html'"><span class="nav-icon">🚪</span> Sair</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-topbar-title"><span>→ Olá, Administrador</span></div>
+      <div class="admin-topbar-right">
+        <div class="admin-topbar-pets"><span>🐕</span><span>🐈</span><span>🐩</span><span>🦮</span><span>🐱</span><span>🐶</span></div>
+        <button class="admin-logout-btn" onclick="logout();window.location.href='../login.html'">Sair</button>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <div class="admin-section-header">
+        <h2>Cadastrar novo pet:</h2>
+        <a href="lista-pets.html" style="font-size:var(--text-sm);color:var(--color-text-muted)">← Voltar à lista</a>
+      </div>
+
+      <div class="pet-reg-form">
+        <div style="display:grid;grid-template-columns:180px 1fr;gap:var(--space-2xl)">
+          <!-- Photo -->
+          <div>
+            <div class="avatar-upload-circle" id="pet-photo-preview" onclick="document.getElementById('pet-photo-input').click()" style="width:140px;height:140px;border-radius:var(--radius-lg)">
+              <div style="text-align:center">
+                <div style="font-size:36px">🐾</div>
+                <div style="font-size:var(--text-xs);color:var(--color-primary);margin-top:4px">Clique para<br>enviar foto</div>
+                <div style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:2px">SVG, PNG, JPG</div>
+                <div style="font-size:var(--text-xs);color:var(--color-text-muted)">Max 1MB</div>
+              </div>
+            </div>
+            <input type="file" id="pet-photo-input" accept="image/*" style="display:none" onchange="previewPetPhoto(this)">
+          </div>
+
+          <!-- Fields -->
+          <div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Nome do pet:</label>
+                <input type="text" class="form-input" id="pet-name-input" placeholder="Nome">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Espécie:</label>
+                <select class="form-select" id="pet-species">
+                  <option value="cachorro">🐕 Cão</option>
+                  <option value="gato">🐈 Gato</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label">Raça:</label>
+                <input type="text" class="form-input" id="pet-breed" placeholder="SRD, Labrador...">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Porte:</label>
+                <select class="form-select" id="pet-size">
+                  <option>Pequeno</option>
+                  <option>Médio</option>
+                  <option>Grande</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Personagem:</label>
+                <select class="form-select" id="pet-char">
+                  <option>Al. Pino</option>
+                  <option>Shiba</option>
+                  <option>Thor</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label">Idade:</label>
+                <input type="text" class="form-input" id="pet-age" placeholder="Ex: 1 ano">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cor:</label>
+                <input type="text" class="form-input" id="pet-color" placeholder="Caramelo, Preto...">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status:</label>
+                <select class="form-select" id="pet-status">
+                  <option value="disponivel">Disponível</option>
+                  <option value="em_analise">Em análise</option>
+                  <option value="adotado">Adotado</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Peso:</label>
+                <input type="text" class="form-input" id="pet-weight" placeholder="Ex: 8.2kg">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sexo:</label>
+                <select class="form-select" id="pet-sex">
+                  <option>Macho</option>
+                  <option>Fêmea</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:var(--space-md)">
+          <label class="form-label">Personalidade:</label>
+          <input type="text" class="form-input" id="pet-personality" placeholder="Brincalhão, amoroso, sociável...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Condições:</label>
+          <textarea class="form-textarea" id="pet-conditions" placeholder="Castrado, vacinado, vermifugado..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Descrição:</label>
+          <textarea class="form-textarea" id="pet-description" placeholder="Conte a história e necessidades deste pet..."></textarea>
+        </div>
+
+        <div style="display:flex;gap:var(--space-md);margin-top:var(--space-lg)">
+          <button class="btn btn-primary btn-lg" onclick="savePet()">Cadastrar pet 🐾</button>
+          <button class="btn btn-secondary" onclick="window.location.href='lista-pets.html'">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <footer style="background:var(--color-primary);padding:var(--space-lg) var(--space-2xl);display:flex;align-items:center;justify-content:space-between">
+      <span style="font-family:var(--font-display);font-size:20px;color:var(--color-secondary-dark)">AR🐾A</span>
+    </footer>
+  </main>
+</div>
+
+<!-- Success modal -->
+<div class="modal-overlay" id="modal-pet-saved">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <h3>Cadastro realizado</h3>
+    <p>Seu cadastro foi realizado com sucesso e já aparecerá para os adotantes.</p>
+    <div id="saved-pet-preview" style="background:var(--color-primary-bg);border-radius:var(--radius-md);padding:var(--space-md);margin-bottom:var(--space-lg)"></div>
+    <div class="modal-actions" style="flex-direction:column">
+      <button class="btn btn-primary btn-block" onclick="window.location.href='lista-pets.html'">Ver lista de pets</button>
+      <button class="btn btn-ghost btn-block" onclick="closeModal('modal-pet-saved');resetForm()">Cadastrar outro</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script>
+  if (!getLoggedUser() || getLoggedUser().role !== 'admin') window.location.href = '../login.html';
+
+  let petPhotoData = null;
+
+  function previewPetPhoto(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      petPhotoData = e.target.result;
+      document.getElementById('pet-photo-preview').innerHTML = `<img src="${petPhotoData}" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-lg)">`;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function savePet() {
+    const name = document.getElementById('pet-name-input').value.trim();
+    if (!name) { showToast('Por favor, preencha o nome do pet.', 'error'); return; }
+
+    const petData = {
+      name,
+      type: document.getElementById('pet-species').value,
+      breed: document.getElementById('pet-breed').value || 'SRD',
+      size: document.getElementById('pet-size').value,
+      age: document.getElementById('pet-age').value || '—',
+      color: document.getElementById('pet-color').value || '—',
+      weight: document.getElementById('pet-weight').value || '—',
+      personality: document.getElementById('pet-personality').value || '—',
+      status: document.getElementById('pet-status').value,
+    };
+
+    document.getElementById('saved-pet-preview').innerHTML = `
+      <div style="display:flex;align-items:center;gap:12px">
+        ${petPhotoData ? `<img src="${petPhotoData}" style="width:48px;height:48px;border-radius:50%;object-fit:cover">` : '<div style="width:48px;height:48px;border-radius:50%;background:var(--color-primary-light);display:flex;align-items:center;justify-content:center;font-size:24px">🐾</div>'}
+        <div>
+          <div style="font-weight:bold">${petData.name}</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted)">${petData.breed} · ${petData.size} · ${petData.age} · ${petData.color}</div>
+        </div>
+      </div>
+    `;
+    openModal('modal-pet-saved');
+  }
+
+  function resetForm() {
+    document.getElementById('pet-name-input').value = '';
+    document.getElementById('pet-breed').value = '';
+    document.getElementById('pet-age').value = '';
+    document.getElementById('pet-color').value = '';
+    document.getElementById('pet-weight').value = '';
+    document.getElementById('pet-personality').value = '';
+    document.getElementById('pet-conditions').value = '';
+    document.getElementById('pet-description').value = '';
+    petPhotoData = null;
+    document.getElementById('pet-photo-preview').innerHTML = `<div style="text-align:center"><div style="font-size:36px">🐾</div><div style="font-size:var(--text-xs);color:var(--color-primary);margin-top:4px">Clique para<br>enviar foto</div></div>`;
+  }
+</script>
+</body>
+</html>

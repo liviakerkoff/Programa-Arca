@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato — ARCA</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <style>
+    .page-hero { background: linear-gradient(135deg, var(--color-bg) 0%, #FFF0D0 100%); padding: var(--space-3xl) 0; text-align: center; }
+    .page-hero h1 { font-family: var(--font-display); font-size: var(--h1); color: var(--color-secondary-dark); margin-bottom: var(--space-md); }
+    .page-hero p { color: var(--color-text-muted); font-size: var(--text-lg); max-width: 600px; margin: 0 auto; }
+
+    .contact-section { padding: var(--space-3xl) 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-3xl); }
+
+    .contact-info h2 { font-family: var(--font-display); font-size: var(--h3); color: var(--color-secondary-dark); margin-bottom: var(--space-xl); }
+    .contact-item { display: flex; gap: var(--space-md); align-items: flex-start; margin-bottom: var(--space-xl); }
+    .contact-item-icon { width: 48px; height: 48px; background: var(--color-primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .contact-item-text h4 { font-family: var(--font-display); font-size: var(--h5); color: var(--color-secondary-dark); margin-bottom: 4px; }
+    .contact-item-text p { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.6; }
+
+    .contact-form-card { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-2xl); box-shadow: var(--shadow-sm); }
+    .contact-form-card h2 { font-family: var(--font-display); font-size: var(--h3); color: var(--color-secondary-dark); margin-bottom: var(--space-xl); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+
+    .volunteer-section { background: var(--color-bg); padding: var(--space-3xl) 0; }
+    .volunteer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl); margin-top: var(--space-2xl); }
+    .volunteer-card { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-xl); text-align: center; transition: box-shadow var(--transition-base), transform var(--transition-base); }
+    .volunteer-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .volunteer-icon { font-size: 48px; display: block; margin-bottom: var(--space-md); }
+    .volunteer-card h3 { font-family: var(--font-display); font-size: var(--h4); color: var(--color-secondary-dark); margin-bottom: var(--space-sm); }
+    .volunteer-card p { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.7; }
+
+    .map-section { padding: var(--space-3xl) 0; }
+    .map-placeholder { background: var(--color-primary-light); border-radius: var(--radius-xl); height: 300px; display: flex; align-items: center; justify-content: center; font-size: 64px; margin-top: var(--space-2xl); }
+
+    @media (max-width: 768px) {
+      .contact-grid, .volunteer-grid, .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-brand">
+    <a href="../index.html">
+      <span class="logo-text">AR<span style="color:var(--color-secondary-dark)">🐾</span>A</span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <a href="adocao.html">🐾 Adoção</a>
+    <a href="cuidados.html">🏥 Cuidados e atendimentos</a>
+    <a href="contato.html" class="nav-active">📞 Contato</a>
+    <a href="quem-somos.html">🏠 Quem somos</a>
+  </div>
+  <div class="navbar-right">
+    <div class="navbar-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Buscar...">
+    </div>
+    <div class="navbar-pets-icons" id="pets-nav-icons"></div>
+    <div class="navbar-avatar" id="navbar-avatar">
+      <div class="navbar-avatar-placeholder">👤</div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Entre em contato 📞</h1>
+    <p>Tem dúvidas sobre adoção, quer ser voluntário ou precisa de ajuda? Estamos aqui para você.</p>
+  </div>
+</section>
+
+<!-- CONTATO PRINCIPAL -->
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- INFO -->
+      <div class="contact-info">
+        <h2>Fale conosco</h2>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <h4>Endereço</h4>
+            <p>R. Fictícia, nº 1000<br>Serra, ES – CEP 00000-000</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <h4>Telefone</h4>
+            <p>(27) 00000-0000<br>(27) 00000-0000</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div class="contact-item-text">
+            <h4>E-mail</h4>
+            <p>contato@arca.serra.es.gov.br<br>adocao@arca.serra.es.gov.br</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div class="contact-item-text">
+            <h4>Horário de atendimento</h4>
+            <p>Segunda a Sexta: 8h às 17h<br>Sábado: 8h às 12h</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📱</div>
+          <div class="contact-item-text">
+            <h4>Redes sociais</h4>
+            <p>@arca.serra no Instagram e Facebook</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORMULÁRIO -->
+      <div class="contact-form-card">
+        <h2>Enviar mensagem ✉️</h2>
+        <div id="form-success" style="display:none" class="alert alert-success">
+          ✅ Mensagem enviada com sucesso! Entraremos em contato em breve.
+        </div>
+        <div class="form-group form-row">
+          <div class="form-group">
+            <label class="form-label">Nome completo *</label>
+            <input type="text" class="form-input" id="contact-nome" placeholder="Seu nome">
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-mail *</label>
+            <input type="email" class="form-input" id="contact-email" placeholder="seu@email.com">
+          </div>
+        </div>
+        <div class="form-group form-row">
+          <div class="form-group">
+            <label class="form-label">Telefone</label>
+            <input type="tel" class="form-input" placeholder="(27) 00000-0000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assunto *</label>
+            <select class="form-input form-select">
+              <option value="">Selecione...</option>
+              <option>Dúvidas sobre adoção</option>
+              <option>Quero ser voluntário</option>
+              <option>Denúncia de maus tratos</option>
+              <option>Parceria institucional</option>
+              <option>Outros</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mensagem *</label>
+          <textarea class="form-input form-textarea" placeholder="Escreva sua mensagem aqui..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="sendContact()">Enviar mensagem 📤</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FORMAS DE AJUDAR -->
+<section class="volunteer-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 style="font-family:var(--font-display);font-size:var(--h2);color:var(--color-secondary-dark)">Outras formas de ajudar</h2>
+      <p style="color:var(--color-text-muted);margin-top:var(--space-sm)">Mesmo que não possa adotar, você pode fazer a diferença</p>
+    </div>
+    <div class="volunteer-grid">
+      <div class="volunteer-card">
+        <span class="volunteer-icon">🤝</span>
+        <h3>Voluntariado</h3>
+        <p>Ajude com passeios, socialização e cuidados dos animais no abrigo. Cada hora dedicada transforma vidas.</p>
+        <button class="btn btn-secondary" style="margin-top:var(--space-md)">Quero ser voluntário</button>
+      </div>
+      <div class="volunteer-card">
+        <span class="volunteer-icon">🏠</span>
+        <h3>Lar temporário</h3>
+        <p>Hospede um animal enquanto ele aguarda adoção. Uma rede de lares temporários salva mais vidas.</p>
+        <button class="btn btn-secondary" style="margin-top:var(--space-md)">Oferecer lar temp.</button>
+      </div>
+      <div class="volunteer-card">
+        <span class="volunteer-icon">💛</span>
+        <h3>Doação</h3>
+        <p>Ração, remédios, materiais de limpeza ou doações financeiras — tudo ajuda a manter o programa.</p>
+        <button class="btn btn-secondary" style="margin-top:var(--space-md)">Como doar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="map-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 style="font-family:var(--font-display);font-size:var(--h2);color:var(--color-secondary-dark)">Nossa localização 📍</h2>
+      <p style="color:var(--color-text-muted);margin-top:var(--space-sm)">Venha nos visitar em Serra/ES</p>
+    </div>
+    <div class="map-placeholder">📍</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span style="font-family:var(--font-display);font-size:32px;color:var(--color-secondary-dark)">AR🐾A</span>
+      <p style="font-size:var(--text-xs);color:var(--color-secondary);margin-top:8px;line-height:1.5">
+        Animais Resgatados,<br>Cuidados e Acolhidos<br>
+        <strong>Prefeitura da Serra</strong>
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <a href="#">Suporte à Serra</a>
+      <a href="#">Blog pet Nino</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <p>(27) 00000-0000</p>
+      <p>(27) 00000-0000</p>
+    </div>
+    <div class="footer-col">
+      <h4>Parceiros e patrocinadores</h4>
+      <a href="#">Clínica Veterinária</a>
+      <a href="#">Outros parceiros</a>
+    </div>
+    <div class="footer-col">
+      <h4>Localização</h4>
+      <p>R. Fictícia, nº 1000 – Serra, ES</p>
+    </div>
+    <div class="footer-social">
+      <div class="footer-social-icon">📘</div>
+      <div class="footer-social-icon">📷</div>
+      <div class="footer-social-icon">🐦</div>
+      <div class="footer-social-icon">▶️</div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="../assets/js/main.js"></script>
+<script>
+  function sendContact() {
+    const nome = document.getElementById('contact-nome').value.trim();
+    const email = document.getElementById('contact-email').value.trim();
+    if (!nome || !email) {
+      showToast('Preencha nome e e-mail.', 'error');
+      return;
+    }
+    document.getElementById('form-success').style.display = 'block';
+    showToast('Mensagem enviada com sucesso! 📤', 'success');
+  }
+</script>
+</body>
+</html>

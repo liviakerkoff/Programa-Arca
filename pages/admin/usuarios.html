@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuários — Admin ARCA</title>
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-header">
+      <div><div class="admin-sidebar-brand">AR🐾A</div><div class="admin-sidebar-subtitle">Painel Administrativo</div></div>
+    </div>
+    <div class="admin-greeting">Olá, <strong>Administrador</strong></div>
+    <nav class="admin-nav">
+      <div class="admin-nav-section">Gestão</div>
+      <a href="dashboard.html" class="admin-nav-item"><span class="nav-icon">🏠</span> Home</a>
+      <a href="solicitacoes.html" class="admin-nav-item"><span class="nav-icon">📋</span> Solicitações</a>
+      <a href="cadastro-pets.html" class="admin-nav-item"><span class="nav-icon">🐾</span> Cadastro dos pets</a>
+      <a href="lista-pets.html" class="admin-nav-item"><span class="nav-icon">📋</span> Lista de pets</a>
+      <a href="usuarios.html" class="admin-nav-item active"><span class="nav-icon">👥</span> Usuários</a>
+      <a href="#" class="admin-nav-item" onclick="logout();window.location.href='../login.html'"><span class="nav-icon">🚪</span> Sair</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-topbar-title"><span>→ Olá, Administrador</span></div>
+      <div class="admin-topbar-right">
+        <div class="admin-topbar-pets"><span>🐕</span><span>🐈</span><span>🐩</span><span>🦮</span><span>🐱</span><span>🐶</span></div>
+        <button class="admin-logout-btn" onclick="logout();window.location.href='../login.html'">Sair</button>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <div class="stats-row" id="usr-stats" style="grid-template-columns:repeat(3,1fr)"></div>
+
+      <div class="admin-section-header">
+        <h2>Usuários cadastrados:</h2>
+      </div>
+
+      <div class="admin-search">
+        <span>🔍</span>
+        <input type="text" id="search-users" placeholder="Buscar por nome ou email..." oninput="renderUsers()">
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Solicitante</th>
+              <th>CPF</th>
+              <th>Telefone</th>
+              <th>Membro desde</th>
+              <th>PETS adotados</th>
+              <th>Solicitações</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer style="background:var(--color-primary);padding:var(--space-lg) var(--space-2xl);display:flex;align-items:center;justify-content:space-between">
+      <span style="font-family:var(--font-display);font-size:20px;color:var(--color-secondary-dark)">AR🐾A</span>
+    </footer>
+  </main>
+</div>
+
+<!-- Detail panel -->
+<div class="panel-overlay" id="panel-overlay" onclick="closePanel()"></div>
+<div class="detail-panel" id="detail-panel">
+  <div class="detail-panel-header">
+    <h3>Perfil do usuário</h3>
+    <button class="detail-panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="detail-panel-body" id="detail-panel-body"></div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script>
+  if (!getLoggedUser() || getLoggedUser().role !== 'admin') window.location.href = '../login.html';
+
+  const MOCK_USERS = [
+    { id: 1, name: 'Roberto Caldas de Silva', email: 'roberto@gmail.com', cpf: '000.000.000-00', phone: '(27) 99999-9999', since: '10/01/2026', pets: 1, requests: 1, requestStatus: 'aprovado', address: 'Serra, ES', bio: '' },
+    { id: 2, name: 'João Bezerra Gentip', email: 'joao@gmail.com', cpf: '111.111.111-11', phone: '(27) 99999-9999', since: '15/01/2026', pets: 0, requests: 4, requestStatus: 'em_analise', address: 'Serra, ES', bio: '' },
+    { id: 3, name: 'Carlos Sousa', email: 'carlos@gmail.com', cpf: '222.222.222-22', phone: '(27) 99999-9999', since: '20/01/2026', pets: 0, requests: 4, requestStatus: 'reprovado', address: 'Serra, ES', bio: '' },
+    { id: 4, name: 'Maria Fernanda', email: 'mfernanda@gmail.com', cpf: '333.333.333-33', phone: '(27) 99999-9999', since: '22/01/2026', pets: 0, requests: 4, requestStatus: 'novo', address: 'Serra, ES', bio: '' },
+    { id: 5, name: 'João Vitor', email: 'joaov@gmail.com', cpf: '444.444.444-44', phone: '(27) 99999-9999', since: '22/05/2026', pets: 0, requests: 4, requestStatus: 'novo', address: 'Serra, ES', bio: '' },
+  ];
+
+  // Merge with real registered users
+  const realUsers = JSON.parse(localStorage.getItem('arca_users') || '[]');
+  realUsers.forEach((u, i) => {
+    MOCK_USERS.push({
+      id: 100 + i, name: u.name, email: u.email, cpf: u.cpf || '—',
+      phone: u.phone || '—', since: u.memberSince || '—', pets: u.adoptions || 0,
+      requests: (u.requests || []).length, requestStatus: 'novo', address: u.address || '—', bio: u.bio || ''
+    });
+  });
+
+  const statsEl = document.getElementById('usr-stats');
+  statsEl.innerHTML = `
+    <div class="stat-card"><div class="stat-card-icon">👥</div><div class="stat-card-info"><h4>${MOCK_USERS.length}</h4><p>Total de usuários</p></div></div>
+    <div class="stat-card"><div class="stat-card-icon">🐾</div><div class="stat-card-info"><h4>${MOCK_USERS.filter(u=>u.pets>0).length}</h4><p>Com pets adotados</p></div></div>
+    <div class="stat-card"><div class="stat-card-icon">📋</div><div class="stat-card-info"><h4>${MOCK_USERS.filter(u=>u.requests>0).length}</h4><p>Com solicitações ativas</p></div></div>
+  `;
+
+  function renderUsers() {
+    const search = document.getElementById('search-users').value.toLowerCase();
+    const filtered = MOCK_USERS.filter(u => !search || u.name.toLowerCase().includes(search) || u.email.toLowerCase().includes(search));
+
+    const tbody = document.getElementById('users-tbody');
+    tbody.innerHTML = filtered.map(u => `
+      <tr>
+        <td>
+          <div style="font-weight:bold;font-size:var(--text-sm)">${u.name}</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted)">${u.email}</div>
+        </td>
+        <td style="font-size:var(--text-sm)">${u.cpf}</td>
+        <td style="font-size:var(--text-sm)">${u.phone}</td>
+        <td style="font-size:var(--text-sm)">${u.since}</td>
+        <td style="font-size:var(--text-sm)">${u.pets}</td>
+        <td>${statusBadge(u.requestStatus)}</td>
+        <td>
+          <button class="btn btn-sm btn-primary" onclick="openUserDetail(${u.id})">Ver</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function openUserDetail(id) {
+    const u = MOCK_USERS.find(u => u.id === id);
+    if (!u) return;
+
+    document.getElementById('detail-panel-body').innerHTML = `
+      <div style="text-align:center;margin-bottom:var(--space-lg)">
+        <div style="width:80px;height:80px;border-radius:50%;background:var(--color-primary-bg);border:3px solid var(--color-primary);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto var(--space-sm)">👤</div>
+        <div style="font-weight:bold;font-size:var(--text-lg)">${u.name}</div>
+        <div style="font-size:var(--text-sm);color:var(--color-text-muted)">${u.email}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Dados do solicitante</div>
+        <div class="detail-row"><span class="label">Telefone</span><span class="value">${u.phone}</span></div>
+        <div class="detail-row"><span class="label">CPF</span><span class="value">${u.cpf}</span></div>
+        <div class="detail-row"><span class="label">Endereço</span><span class="value">${u.address}</span></div>
+        <div class="detail-row"><span class="label">Membro desde</span><span class="value">${u.since}</span></div>
+        <div class="detail-row"><span class="label">Pets adotados</span><span class="value">${u.pets} pets</span></div>
+        <div class="detail-row"><span class="label">Solicitações</span><span class="value">${u.requests} solicitação(ões)</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--space-sm)">
+        <button class="btn btn-primary btn-block" onclick="window.location.href='solicitacoes.html'">📋 Ver solicitações</button>
+        <button class="btn btn-ghost btn-block" onclick="closePanel()">Ver perfil completo</button>
+      </div>
+    `;
+    document.getElementById('detail-panel').classList.add('open');
+    document.getElementById('panel-overlay').classList.add('active');
+  }
+
+  function closePanel() {
+    document.getElementById('detail-panel').classList.remove('open');
+    document.getElementById('panel-overlay').classList.remove('active');
+  }
+
+  renderUsers();
+</script>
+</body>
+</html>

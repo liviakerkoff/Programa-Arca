@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Admin ARCA</title>
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-header">
+      <div>
+        <div class="admin-sidebar-brand">AR🐾A</div>
+        <div class="admin-sidebar-subtitle">Painel Administrativo</div>
+      </div>
+    </div>
+    <div class="admin-greeting">Olá, <strong>Administrador</strong></div>
+    <nav class="admin-nav">
+      <div class="admin-nav-section">Gestão</div>
+      <a href="dashboard.html" class="admin-nav-item active"><span class="nav-icon">🏠</span> Home</a>
+      <a href="solicitacoes.html" class="admin-nav-item"><span class="nav-icon">📋</span> Solicitações</a>
+      <a href="cadastro-pets.html" class="admin-nav-item"><span class="nav-icon">🐾</span> Cadastro dos pets</a>
+      <a href="lista-pets.html" class="admin-nav-item"><span class="nav-icon">📋</span> Lista de pets</a>
+      <a href="usuarios.html" class="admin-nav-item"><span class="nav-icon">👥</span> Usuários</a>
+      <div class="admin-nav-section" style="margin-top:var(--space-lg)">Sistema</div>
+      <a href="#" class="admin-nav-item"><span class="nav-icon">⚙️</span> Configurações</a>
+      <a href="#" class="admin-nav-item" onclick="logoutAdmin()"><span class="nav-icon">🚪</span> Sair</a>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <div style="font-size:var(--text-xs);color:rgba(255,255,255,0.4)">ARCA v1.0 — Serra/ES</div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main">
+    <!-- Topbar -->
+    <div class="admin-topbar">
+      <div class="admin-topbar-title">
+        <span>→ Olá, Administrador</span>
+      </div>
+      <div class="admin-topbar-right">
+        <div class="admin-topbar-pets">
+          <span>🐕</span><span>🐈</span><span>🐩</span><span>🦮</span><span>🐕‍🦺</span><span>🐱</span><span>🐶</span>
+        </div>
+        <button class="admin-logout-btn" onclick="logoutAdmin()">Sair</button>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <h2 style="margin-bottom:var(--space-xl);font-size:var(--h3)">Dashboard 🐾</h2>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card-icon">📋</div>
+          <div class="stat-card-info">
+            <h4 id="stat-total-requests">—</h4>
+            <p>Total solicitações</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">⏳</div>
+          <div class="stat-card-info">
+            <h4 id="stat-pending">—</h4>
+            <p>Em análise</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">✅</div>
+          <div class="stat-card-info">
+            <h4 id="stat-approved">—</h4>
+            <p>Aprovadas</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">🐾</div>
+          <div class="stat-card-info">
+            <h4 id="stat-pets">—</h4>
+            <p>Pets cadastrados</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">👥</div>
+          <div class="stat-card-info">
+            <h4 id="stat-users">—</h4>
+            <p>Usuários</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">🏠</div>
+          <div class="stat-card-info">
+            <h4 id="stat-adopted">—</h4>
+            <p>Adotados</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent solicitações -->
+      <div class="admin-section-header">
+        <h2>Solicitações recentes</h2>
+        <a href="solicitacoes.html" style="font-size:var(--text-sm);color:var(--color-primary)">Ver todas →</a>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Solicitante</th>
+              <th>Pet</th>
+              <th>Data</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="recent-requests-tbody">
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Quick links -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-lg);margin-top:var(--space-2xl)">
+        <a href="solicitacoes.html" class="card" style="padding:var(--space-lg);text-align:center;cursor:pointer;text-decoration:none;display:block">
+          <div style="font-size:40px;margin-bottom:var(--space-sm)">📋</div>
+          <div style="font-family:var(--font-display);font-size:var(--text-md)">Gerenciar Solicitações</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:4px">Aprovar / Rejeitar adoções</div>
+        </a>
+        <a href="lista-pets.html" class="card" style="padding:var(--space-lg);text-align:center;cursor:pointer;text-decoration:none;display:block">
+          <div style="font-size:40px;margin-bottom:var(--space-sm)">🐾</div>
+          <div style="font-family:var(--font-display);font-size:var(--text-md)">Lista de Pets</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:4px">Ver e editar cadastros</div>
+        </a>
+        <a href="usuarios.html" class="card" style="padding:var(--space-lg);text-align:center;cursor:pointer;text-decoration:none;display:block">
+          <div style="font-size:40px;margin-bottom:var(--space-sm)">👥</div>
+          <div style="font-family:var(--font-display);font-size:var(--text-md)">Usuários</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:4px">Gerenciar usuários cadastrados</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background:var(--color-primary);padding:var(--space-lg) var(--space-2xl);display:flex;align-items:center;justify-content:space-between">
+      <span style="font-family:var(--font-display);font-size:20px;color:var(--color-secondary-dark)">AR🐾A</span>
+      <span style="font-size:var(--text-xs);color:var(--color-secondary)">Painel Administrativo — Serra/ES</span>
+      <div style="display:flex;gap:var(--space-sm)">
+        <div class="footer-social-icon" style="width:28px;height:28px;font-size:14px">📘</div>
+        <div class="footer-social-icon" style="width:28px;height:28px;font-size:14px">📷</div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script>
+  // Auth guard
+  const user = getLoggedUser();
+  if (!user || user.role !== 'admin') {
+    window.location.href = '../login.html';
+  }
+
+  function logoutAdmin() {
+    logout();
+  }
+
+  // Mock data
+  const mockRequests = [
+    { id: 1, name: 'Roberto Caldas de Silva', email: 'roberto@gmail.com', petId: 1, petName: 'Thor', petBreed: 'SRD · Médio', date: '15/05/2025', status: 'em_analise' },
+    { id: 2, name: 'João Bezerra Gentip', email: 'joao@gmail.com', petId: 11, petName: 'Fred', petBreed: 'SRD · Pequeno', date: '30/05/2025', status: 'novo' },
+    { id: 3, name: 'Carlos Sousa', email: 'carlos@gmail.com', petId: 5, petName: 'Bob', petBreed: 'Labrador · Grande', date: '22/05/2025', status: 'reprovado' },
+    { id: 4, name: 'Maria Fernanda', email: 'mfernanda@gmail.com', petId: 8, petName: 'Simba', petBreed: 'SRD · Pequeno', date: '25/05/2025', status: 'novo' },
+    { id: 5, name: 'João Vitor', email: 'joaov@gmail.com', petId: 4, petName: 'Meg', petBreed: 'SRD · Pequeno', date: '27/05/2025', status: 'novo' },
+  ];
+
+  // Stats
+  const users = JSON.parse(localStorage.getItem('arca_users') || '[]');
+  document.getElementById('stat-total-requests').textContent = mockRequests.length + users.length;
+  document.getElementById('stat-pending').textContent = mockRequests.filter(r => r.status === 'em_analise' || r.status === 'novo').length;
+  document.getElementById('stat-approved').textContent = mockRequests.filter(r => r.status === 'aprovado').length;
+  document.getElementById('stat-pets').textContent = PETS_DATA.length;
+  document.getElementById('stat-users').textContent = users.length + 5;
+  document.getElementById('stat-adopted').textContent = '2';
+
+  // Render requests
+  const tbody = document.getElementById('recent-requests-tbody');
+  mockRequests.slice(0, 5).forEach(req => {
+    const pet = PETS_DATA.find(p => p.id === req.petId) || PETS_DATA[0];
+    tbody.innerHTML += `
+      <tr>
+        <td>
+          <div style="font-weight:bold;font-size:var(--text-sm)">${req.name}</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted)">${req.email}</div>
+        </td>
+        <td>
+          <div class="pet-inline">
+            <div class="pet-inline-avatar">
+              <img src="../../${pet.image}" alt="${req.petName}" onerror="this.style.display='none'">
+            </div>
+            <div class="pet-inline-info">
+              <div class="pet-inline-name">${req.petName}</div>
+              <div class="pet-inline-meta">${req.petBreed}</div>
+            </div>
+          </div>
+        </td>
+        <td style="font-size:var(--text-sm)">${req.date}</td>
+        <td>${statusBadge(req.status)}</td>
+        <td>
+          <a href="solicitacoes.html" class="btn btn-sm btn-primary">Ver</a>
+        </td>
+      </tr>
+    `;
+  });
+</script>
+</body>
+</html>

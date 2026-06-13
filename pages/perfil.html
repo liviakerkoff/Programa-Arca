@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Perfil — ARCA</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <style>
+    .profile-page { padding: var(--space-3xl) 0; }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+    .profile-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .profile-banner {
+      height: 80px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    }
+    .profile-body {
+      padding: var(--space-lg);
+      margin-top: -40px;
+      text-align: center;
+    }
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 4px solid white;
+      overflow: hidden;
+      margin: 0 auto var(--space-md);
+      background: var(--color-primary-light);
+      box-shadow: var(--shadow-sm);
+    }
+    .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-name { font-family: var(--font-display); font-size: var(--h4); }
+    .profile-email { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: 4px; }
+    .profile-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--color-border);
+    }
+    .profile-meta-item { text-align: center; }
+    .profile-meta-item strong { display: block; font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-primary); }
+    .profile-meta-item span { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .profile-info-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-2xl);
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--color-text-muted); }
+    .info-value { font-weight: var(--font-weight-medium); }
+    .requests-section { margin-top: var(--space-xl); }
+    .requests-section h3 { font-size: var(--h4); margin-bottom: var(--space-lg); }
+    .request-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--color-primary-bg);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-sm);
+      border: 1px solid var(--color-border);
+    }
+    .request-item img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+    .request-item-info { flex: 1; }
+    .request-item-name { font-weight: var(--font-weight-bold); }
+    .request-item-meta { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .not-logged {
+      text-align: center;
+      padding: var(--space-3xl);
+    }
+    .not-logged .icon { font-size: 64px; margin-bottom: var(--space-lg); display: block; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-brand">
+    <a href="../index.html"><span class="logo-text">AR🐾A</span></a>
+  </div>
+  <div class="navbar-menu">
+    <a href="adocao.html">🐾 Adoção</a>
+    <a href="cuidados.html">🏥 Cuidados e atendimentos</a>
+    <a href="contato.html">📞 Contato</a>
+    <a href="quem-somos.html">🏠 Quem somos</a>
+  </div>
+  <div class="navbar-right">
+    <div class="navbar-avatar" id="navbar-avatar">
+      <div class="navbar-avatar-placeholder">👤</div>
+    </div>
+  </div>
+</nav>
+
+<div class="container profile-page" id="profile-container">
+  <div class="not-logged" id="not-logged-view">
+    <span class="icon">🔒</span>
+    <h2>Você precisa estar logado</h2>
+    <p style="color:var(--color-text-muted);margin:var(--space-md) 0 var(--space-xl)">Faça login para ver seu perfil</p>
+    <a href="login.html" class="btn btn-primary btn-lg">Fazer login</a>
+    <div style="margin-top:var(--space-md)">
+      <a href="cadastro.html" style="color:var(--color-primary)">Criar conta</a>
+    </div>
+  </div>
+
+  <div id="logged-view" style="display:none">
+    <div class="profile-grid">
+      <!-- Left: profile card -->
+      <div>
+        <div class="profile-card">
+          <div class="profile-banner"></div>
+          <div class="profile-body">
+            <div class="profile-avatar" id="profile-avatar-el">
+              <span style="font-size:36px;display:flex;align-items:center;justify-content:center;height:100%">👤</span>
+            </div>
+            <div class="profile-name" id="profile-name">—</div>
+            <div class="profile-email" id="profile-email">—</div>
+            <div class="profile-meta">
+              <div class="profile-meta-item">
+                <strong id="profile-adoptions">0</strong>
+                <span>Pets adotados</span>
+              </div>
+              <div class="profile-meta-item">
+                <strong id="profile-requests">0</strong>
+                <span>Solicitações</span>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-block mt-md" onclick="logout()">Sair da conta</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: info + requests -->
+      <div>
+        <div class="profile-info-card">
+          <h3 style="font-size:var(--h4);margin-bottom:var(--space-lg)">Dados do perfil</h3>
+          <div class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-value" id="info-email">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Telefone</span>
+            <span class="info-value" id="info-phone">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">CPF</span>
+            <span class="info-value" id="info-cpf">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Endereço</span>
+            <span class="info-value" id="info-address">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Membro desde</span>
+            <span class="info-value" id="info-since">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Pets adotados</span>
+            <span class="info-value" id="info-pets">0 pets</span>
+          </div>
+        </div>
+
+        <div class="requests-section">
+          <h3>Minhas solicitações</h3>
+          <div id="requests-list">
+            <div style="text-align:center;padding:var(--space-2xl);color:var(--color-text-muted)">
+              <div style="font-size:48px;margin-bottom:var(--space-md)">🐾</div>
+              <p>Você ainda não fez nenhuma solicitação de adoção.</p>
+              <a href="adocao.html" class="btn btn-primary mt-md">Explorar pets</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span style="font-family:var(--font-display);font-size:32px;color:var(--color-secondary-dark)">AR🐾A</span></div>
+    <div class="footer-col"><h4>Contato</h4><p>(27) 00000-0000</p></div>
+    <div class="footer-col"><h4>Localização</h4><p>Serra, ES</p></div>
+    <div class="footer-social">
+      <div class="footer-social-icon">📘</div><div class="footer-social-icon">📷</div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container" class="toast-container"></div>
+<script src="../assets/js/main.js"></script>
+<script>
+  const user = getLoggedUser();
+
+  if (user && user.role !== 'admin') {
+    document.getElementById('not-logged-view').style.display = 'none';
+    document.getElementById('logged-view').style.display = 'block';
+
+    document.getElementById('profile-name').textContent = user.name || '—';
+    document.getElementById('profile-email').textContent = user.email || '—';
+    document.getElementById('info-email').textContent = user.email || '—';
+    document.getElementById('info-phone').textContent = user.phone || 'Não informado';
+    document.getElementById('info-cpf').textContent = user.cpf || 'Não informado';
+    document.getElementById('info-address').textContent = user.address || 'Não informado';
+    document.getElementById('info-since').textContent = user.memberSince || '—';
+    document.getElementById('info-pets').textContent = `${user.adoptions || 0} pets`;
+    document.getElementById('profile-adoptions').textContent = user.adoptions || 0;
+    document.getElementById('profile-requests').textContent = (user.requests || []).length;
+
+    if (user.photo) {
+      document.getElementById('profile-avatar-el').innerHTML = `<img src="${user.photo}" alt="${user.name}">`;
+    }
+  } else if (user && user.role === 'admin') {
+    window.location.href = 'admin/dashboard.html';
+  }
+</script>
+</body>
+</html>

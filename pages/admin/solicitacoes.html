@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitações — Admin ARCA</title>
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-header">
+      <div>
+        <div class="admin-sidebar-brand">AR🐾A</div>
+        <div class="admin-sidebar-subtitle">Painel Administrativo</div>
+      </div>
+    </div>
+    <div class="admin-greeting">Olá, <strong>Administrador</strong></div>
+    <nav class="admin-nav">
+      <div class="admin-nav-section">Gestão</div>
+      <a href="dashboard.html" class="admin-nav-item"><span class="nav-icon">🏠</span> Home</a>
+      <a href="solicitacoes.html" class="admin-nav-item active"><span class="nav-icon">📋</span> Solicitações</a>
+      <a href="cadastro-pets.html" class="admin-nav-item"><span class="nav-icon">🐾</span> Cadastro dos pets</a>
+      <a href="lista-pets.html" class="admin-nav-item"><span class="nav-icon">📋</span> Lista de pets</a>
+      <a href="usuarios.html" class="admin-nav-item"><span class="nav-icon">👥</span> Usuários</a>
+      <div class="admin-nav-section" style="margin-top:var(--space-lg)">Sistema</div>
+      <a href="#" class="admin-nav-item" onclick="logout();window.location.href='../login.html'"><span class="nav-icon">🚪</span> Sair</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-topbar-title">
+        <span>→ Olá, Administrador</span>
+      </div>
+      <div class="admin-topbar-right">
+        <div class="admin-topbar-pets">
+          <span>🐕</span><span>🐈</span><span>🐩</span><span>🦮</span><span>🐱</span><span>🐶</span>
+        </div>
+        <button class="admin-logout-btn" onclick="logout();window.location.href='../login.html'">Sair</button>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <!-- Stats row -->
+      <div class="stats-row" id="sol-stats" style="grid-template-columns:repeat(4,1fr)"></div>
+
+      <!-- Section header -->
+      <div class="admin-section-header">
+        <h2>Lista de solicitações:</h2>
+        <select class="filter-select" id="sort-select">
+          <option>Mais recente</option>
+          <option>Mais antigo</option>
+        </select>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="filter-bar">
+        <button class="filter-tab active" data-filter="todos">Todos</button>
+        <button class="filter-tab" data-filter="em_analise">Em análise</button>
+        <button class="filter-tab" data-filter="aprovado">Aprovados</button>
+        <button class="filter-tab" data-filter="reprovado">Reprovados</button>
+      </div>
+
+      <!-- Search -->
+      <div class="admin-search">
+        <span>🔍</span>
+        <input type="text" id="search-sol" placeholder="Buscar por nome ou pet..." oninput="renderRequests()">
+      </div>
+
+      <!-- Table + Detail panel layout -->
+      <div style="display:grid;grid-template-columns:1fr auto;gap:0;align-items:start">
+        <div class="table-wrapper" id="table-area">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Solicitante</th>
+                <th>Pet</th>
+                <th>Data</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="sol-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer style="background:var(--color-primary);padding:var(--space-lg) var(--space-2xl);display:flex;align-items:center;justify-content:space-between">
+      <span style="font-family:var(--font-display);font-size:20px;color:var(--color-secondary-dark)">AR🐾A</span>
+      <div style="display:flex;gap:var(--space-sm)"><div class="footer-social-icon" style="width:28px;height:28px;font-size:14px">📘</div><div class="footer-social-icon" style="width:28px;height:28px;font-size:14px">📷</div></div>
+    </footer>
+  </main>
+</div>
+
+<!-- Detail panel -->
+<div class="panel-overlay" id="panel-overlay" onclick="closePanel()"></div>
+<div class="detail-panel" id="detail-panel">
+  <div class="detail-panel-header">
+    <h3>Detalhe da solicitação</h3>
+    <button class="detail-panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="detail-panel-body" id="detail-panel-body">
+    <!-- populated by JS -->
+  </div>
+</div>
+
+<!-- Modal Aprovar -->
+<div class="modal-overlay" id="modal-approve">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <h3>Aprovado com sucesso!</h3>
+    <p>A solicitação foi aprovada e o adotante será notificado.</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="closeModal('modal-approve')">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Reprovar -->
+<div class="modal-overlay" id="modal-reject">
+  <div class="modal">
+    <div class="modal-icon">⚠️</div>
+    <h3>Confirmar reprovação?</h3>
+    <p>Esta ação não pode ser desfeita. O adotante será notificado.</p>
+    <div class="form-group" style="text-align:left">
+      <label class="form-label">Motivo da reprovação:</label>
+      <textarea class="form-textarea" id="reject-reason" placeholder="Descreva o motivo..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('modal-reject')">Cancelar</button>
+      <button class="btn btn-danger" onclick="confirmReject()">Confirmar reprovação</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script>
+  if (!getLoggedUser() || getLoggedUser().role !== 'admin') window.location.href = '../login.html';
+
+  let currentFilter = 'todos';
+  let selectedReqId = null;
+
+  const MOCK_REQUESTS = [
+    { id: 1, name: 'Roberto Caldas de Silva', email: 'roberto@gmail.com', phone: '(27) 99999-9999', cpf: '000.000.000-00', petId: 1, date: '15/05/2025', status: 'em_analise', dateJoin: '10/01/2026' },
+    { id: 2, name: 'João Bezerra Gentip', email: 'joao@gmail.com', phone: '(27) 99999-9999', cpf: '111.111.111-11', petId: 11, date: '30/05/2025', status: 'novo', dateJoin: '15/01/2026' },
+    { id: 3, name: 'Carlos Sousa', email: 'carlos@gmail.com', phone: '(27) 99999-9999', cpf: '222.222.222-22', petId: 5, date: '22/05/2025', status: 'reprovado', dateJoin: '20/01/2026' },
+    { id: 4, name: 'Maria Fernanda', email: 'mfernanda@gmail.com', phone: '(27) 99999-9999', cpf: '333.333.333-33', petId: 8, date: '25/05/2025', status: 'novo', dateJoin: '22/01/2026' },
+    { id: 5, name: 'João Vitor', email: 'joaov@gmail.com', phone: '(27) 99999-9999', cpf: '444.444.444-44', petId: 4, date: '27/05/2025', status: 'novo', dateJoin: '22/05/2026' },
+  ];
+
+  // Stats
+  const statsEl = document.getElementById('sol-stats');
+  statsEl.innerHTML = `
+    <div class="stat-card"><div class="stat-card-icon">📋</div><div class="stat-card-info"><h4>${MOCK_REQUESTS.length}</h4><p>Total</p></div></div>
+    <div class="stat-card"><div class="stat-card-icon">⏳</div><div class="stat-card-info"><h4>${MOCK_REQUESTS.filter(r=>r.status==='em_analise'||r.status==='novo').length}</h4><p>Em análise</p></div></div>
+    <div class="stat-card"><div class="stat-card-icon">✅</div><div class="stat-card-info"><h4>${MOCK_REQUESTS.filter(r=>r.status==='aprovado').length}</h4><p>Aprovados</p></div></div>
+    <div class="stat-card"><div class="stat-card-icon">❌</div><div class="stat-card-info"><h4>${MOCK_REQUESTS.filter(r=>r.status==='reprovado').length}</h4><p>Reprovados</p></div></div>
+  `;
+
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      currentFilter = this.dataset.filter;
+      renderRequests();
+    });
+  });
+
+  function renderRequests() {
+    const search = document.getElementById('search-sol').value.toLowerCase();
+    let filtered = MOCK_REQUESTS.filter(r => {
+      const matchFilter = currentFilter === 'todos' || r.status === currentFilter;
+      const pet = PETS_DATA.find(p => p.id === r.petId) || PETS_DATA[0];
+      const matchSearch = !search || r.name.toLowerCase().includes(search) || pet.name.toLowerCase().includes(search);
+      return matchFilter && matchSearch;
+    });
+
+    const tbody = document.getElementById('sol-tbody');
+    tbody.innerHTML = filtered.length === 0
+      ? `<tr><td colspan="4" style="text-align:center;padding:var(--space-2xl);color:var(--color-text-muted)">Nenhuma solicitação encontrada</td></tr>`
+      : filtered.map(req => {
+          const pet = PETS_DATA.find(p => p.id === req.petId) || PETS_DATA[0];
+          return `
+            <tr style="cursor:pointer" onclick="openDetail(${req.id})">
+              <td>
+                <div style="font-weight:bold;font-size:var(--text-sm)">${req.name}</div>
+                <div style="font-size:var(--text-xs);color:var(--color-text-muted)">${req.email}</div>
+              </td>
+              <td>
+                <div class="pet-inline">
+                  <div class="pet-inline-avatar"><img src="../../${pet.image}" alt="${pet.name}" onerror="this.style.display='none'"></div>
+                  <div class="pet-inline-info">
+                    <div class="pet-inline-name">${pet.name}</div>
+                    <div class="pet-inline-meta">${pet.breed} · ${pet.size}</div>
+                  </div>
+                </div>
+              </td>
+              <td style="font-size:var(--text-sm)">${req.date}</td>
+              <td>${statusBadge(req.status)}</td>
+            </tr>`;
+        }).join('');
+  }
+
+  function openDetail(id) {
+    const req = MOCK_REQUESTS.find(r => r.id === id);
+    if (!req) return;
+    selectedReqId = id;
+    const pet = PETS_DATA.find(p => p.id === req.petId) || PETS_DATA[0];
+    const body = document.getElementById('detail-panel-body');
+
+    body.innerHTML = `
+      <div class="detail-section">
+        <div class="detail-section-title">Pet solicitado</div>
+        <div class="pet-detail-inline">
+          <img src="../../${pet.image}" alt="${pet.name}" onerror="this.style.display='none'">
+          <div>
+            <div style="font-weight:bold;font-size:var(--text-md)">${pet.name}</div>
+            <div style="font-size:var(--text-sm);color:var(--color-text-muted)">${pet.breed} · ${pet.size}</div>
+          </div>
+        </div>
+        ${statusBadge(req.status)}
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Dados do solicitante</div>
+        <div class="detail-row"><span class="label">Nome</span><span class="value">${req.name}</span></div>
+        <div class="detail-row"><span class="label">Email</span><span class="value">${req.email}</span></div>
+        <div class="detail-row"><span class="label">Telefone</span><span class="value">${req.phone}</span></div>
+        <div class="detail-row"><span class="label">CPF</span><span class="value">${req.cpf}</span></div>
+        <div class="detail-row"><span class="label">Data</span><span class="value">${req.date}</span></div>
+        <div class="detail-row"><span class="label">Data atual</span><span class="value" style="color:var(--color-danger)">${req.dateJoin}</span></div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">Ação</div>
+        ${req.status === 'aprovado'
+          ? '<div class="alert alert-success"><span>✅</span><span>Aprovado com sucesso</span></div>'
+          : req.status === 'reprovado'
+          ? `<div class="form-group"><label class="form-label">Notas do reprovado:</label><textarea class="form-textarea" readonly>Perfil não adequado ao pet no momento.</textarea></div>
+             <button class="btn btn-primary btn-block" onclick="approveRequest()">Confirmar aprovado</button>`
+          : `<div style="display:flex;gap:var(--space-sm);margin-top:var(--space-sm)">
+               <button class="btn btn-primary" style="flex:1" onclick="approveRequest()">✅ Aprovar</button>
+               <button class="btn btn-danger" style="flex:1" onclick="openModal('modal-reject')">❌ Reprovar</button>
+             </div>`
+        }
+      </div>
+    `;
+
+    document.getElementById('detail-panel').classList.add('open');
+    document.getElementById('panel-overlay').classList.add('active');
+  }
+
+  function closePanel() {
+    document.getElementById('detail-panel').classList.remove('open');
+    document.getElementById('panel-overlay').classList.remove('active');
+  }
+
+  function approveRequest() {
+    const req = MOCK_REQUESTS.find(r => r.id === selectedReqId);
+    if (req) req.status = 'aprovado';
+    closePanel();
+    renderRequests();
+    openModal('modal-approve');
+  }
+
+  function confirmReject() {
+    const req = MOCK_REQUESTS.find(r => r.id === selectedReqId);
+    if (req) req.status = 'reprovado';
+    closeModal('modal-reject');
+    closePanel();
+    renderRequests();
+    showToast('Solicitação reprovada.', 'error');
+  }
+
+  renderRequests();
+</script>
+</body>
+</html>

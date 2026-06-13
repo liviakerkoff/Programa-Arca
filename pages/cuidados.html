@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuidados e Atendimentos — ARCA</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <style>
+    .page-header { background: linear-gradient(135deg, var(--color-primary-bg), #FFF0D0); padding: var(--space-3xl) 0 var(--space-2xl); text-align: center; position: relative; }
+    .page-header h1 { font-size: var(--h2); }
+    .page-header p { color: var(--color-text-muted); margin-top: var(--space-sm); }
+
+    .care-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl); margin-top: var(--space-3xl); }
+    .care-card { background: var(--color-surface); border-radius: var(--radius-xl); padding: var(--space-2xl); box-shadow: var(--shadow-card); text-align: center; }
+    .care-icon { font-size: 48px; margin-bottom: var(--space-md); }
+    .care-card h3 { font-size: var(--h4); margin-bottom: var(--space-sm); }
+    .care-card p { font-size: var(--text-base); color: var(--color-text-muted); line-height: 1.6; }
+
+    .schedule-section { background: var(--color-primary-bg); border-radius: var(--radius-xl); padding: var(--space-2xl); margin: var(--space-3xl) 0; }
+    .schedule-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-xl); margin-top: var(--space-xl); }
+    .schedule-item { display: flex; gap: var(--space-md); align-items: flex-start; }
+    .schedule-item-icon { font-size: 28px; flex-shrink: 0; }
+    @media (max-width: 768px) { .care-grid, .schedule-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-brand"><a href="../index.html"><span class="logo-text">AR🐾A</span></a></div>
+  <div class="navbar-menu">
+    <a href="adocao.html">🐾 Adoção</a>
+    <a href="cuidados.html" class="active">🏥 Cuidados e atendimentos</a>
+    <a href="contato.html">📞 Contato</a>
+    <a href="quem-somos.html">🏠 Quem somos</a>
+  </div>
+  <div class="navbar-right">
+    <div class="navbar-avatar" id="navbar-avatar"><div class="navbar-avatar-placeholder">👤</div></div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>🏥 Cuidados e Atendimentos</h1>
+  <p>Todos os animais do ARCA recebem cuidados veterinários completos antes da adoção</p>
+</div>
+
+<div class="container">
+  <div class="care-grid">
+    <div class="care-card">
+      <div class="care-icon">💉</div>
+      <h3>Vacinação</h3>
+      <p>Todos os animais são vacinados com o protocolo completo antes de serem disponibilizados para adoção.</p>
+    </div>
+    <div class="care-card">
+      <div class="care-icon">✂️</div>
+      <h3>Castração</h3>
+      <p>Realizamos a castração de todos os animais adultos como parte do processo de cuidado responsável.</p>
+    </div>
+    <div class="care-card">
+      <div class="care-icon">🔬</div>
+      <h3>Exames</h3>
+      <p>Cada pet passa por exames clínicos completos para garantir sua saúde antes da adoção.</p>
+    </div>
+    <div class="care-card">
+      <div class="care-icon">💊</div>
+      <h3>Vermifugação</h3>
+      <p>Tratamento preventivo e curativo de parasitas internos e externos em todos os animais.</p>
+    </div>
+    <div class="care-card">
+      <div class="care-icon">🛁</div>
+      <h3>Banho e Tosa</h3>
+      <p>Higienização regular para garantir conforto e bem-estar dos animais enquanto aguardam adoção.</p>
+    </div>
+    <div class="care-card">
+      <div class="care-icon">🧡</div>
+      <h3>Sociabilização</h3>
+      <p>Trabalho comportamental para adaptar os animais à vida em família com pessoas e outros pets.</p>
+    </div>
+  </div>
+
+  <div class="schedule-section">
+    <h2 style="font-size:var(--h3);text-align:center">📅 Agenda de atendimentos</h2>
+    <div class="schedule-grid">
+      <div class="schedule-item">
+        <div class="schedule-item-icon">🩺</div>
+        <div>
+          <h4 style="font-family:var(--font-display);margin-bottom:4px">Atendimento veterinário</h4>
+          <p style="font-size:var(--text-sm);color:var(--color-text-muted)">Segunda a sexta, 08h–17h<br>Clínica parceira ARCA</p>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-item-icon">🐾</div>
+        <div>
+          <h4 style="font-family:var(--font-display);margin-bottom:4px">Visita aos animais</h4>
+          <p style="font-size:var(--text-sm);color:var(--color-text-muted)">Sábados e domingos, 09h–15h<br>Abrigo ARCA – Serra/ES</p>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-item-icon">📞</div>
+        <div>
+          <h4 style="font-family:var(--font-display);margin-bottom:4px">Suporte pós-adoção</h4>
+          <p style="font-size:var(--text-sm);color:var(--color-text-muted)">Atendimento 24h por WhatsApp<br>(27) 00000-0000</p>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-item-icon">🏥</div>
+        <div>
+          <h4 style="font-family:var(--font-display);margin-bottom:4px">Emergências</h4>
+          <p style="font-size:var(--text-sm);color:var(--color-text-muted)">Clínica de referência 24h<br>Parceira do programa ARCA</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span style="font-family:var(--font-display);font-size:32px;color:var(--color-secondary-dark)">AR🐾A</span></div>
+    <div class="footer-col"><h4>Contato</h4><p>(27) 00000-0000</p></div>
+    <div class="footer-col"><h4>Localização</h4><p>Serra, ES</p></div>
+    <div class="footer-social"><div class="footer-social-icon">📘</div><div class="footer-social-icon">📷</div></div>
+  </div>
+</footer>
+
+<div id="toast-container" class="toast-container"></div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

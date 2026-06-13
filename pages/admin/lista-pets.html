@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Pets — Admin ARCA</title>
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-header">
+      <div><div class="admin-sidebar-brand">AR🐾A</div><div class="admin-sidebar-subtitle">Painel Administrativo</div></div>
+    </div>
+    <div class="admin-greeting">Olá, <strong>Administrador</strong></div>
+    <nav class="admin-nav">
+      <div class="admin-nav-section">Gestão</div>
+      <a href="dashboard.html" class="admin-nav-item"><span class="nav-icon">🏠</span> Home</a>
+      <a href="solicitacoes.html" class="admin-nav-item"><span class="nav-icon">📋</span> Solicitações</a>
+      <a href="cadastro-pets.html" class="admin-nav-item"><span class="nav-icon">🐾</span> Cadastro dos pets</a>
+      <a href="lista-pets.html" class="admin-nav-item active"><span class="nav-icon">📋</span> Lista de pets</a>
+      <a href="usuarios.html" class="admin-nav-item"><span class="nav-icon">👥</span> Usuários</a>
+      <a href="#" class="admin-nav-item" onclick="logout();window.location.href='../login.html'"><span class="nav-icon">🚪</span> Sair</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-topbar-title"><span>→ Olá, Administrador</span></div>
+      <div class="admin-topbar-right">
+        <div class="admin-topbar-pets"><span>🐕</span><span>🐈</span><span>🐩</span><span>🦮</span><span>🐱</span><span>🐶</span></div>
+        <button class="admin-logout-btn" onclick="logout();window.location.href='../login.html'">Sair</button>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <!-- Stats -->
+      <div class="stats-row" id="pet-stats" style="grid-template-columns:repeat(4,1fr)"></div>
+
+      <div class="admin-section-header">
+        <h2>Lista de pets:</h2>
+        <a href="cadastro-pets.html" class="btn btn-primary btn-sm">+ Novo pet</a>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="filter-bar">
+        <button class="filter-tab active" data-filter="todos">Todos</button>
+        <button class="filter-tab" data-filter="disponivel">Disponíveis</button>
+        <button class="filter-tab" data-filter="adotado">Adotados</button>
+        <button class="filter-tab" data-filter="em_analise">Em processo</button>
+      </div>
+
+      <!-- Search -->
+      <div class="admin-search">
+        <span>🔍</span>
+        <input type="text" id="search-pets" placeholder="Buscar por nome ou raça..." oninput="renderPetsList()">
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pet</th>
+              <th>Espécie</th>
+              <th>Porte</th>
+              <th>Idade</th>
+              <th>Status</th>
+              <th>Cadastrado em</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="pets-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer style="background:var(--color-primary);padding:var(--space-lg) var(--space-2xl);display:flex;align-items:center;justify-content:space-between">
+      <span style="font-family:var(--font-display);font-size:20px;color:var(--color-secondary-dark)">AR🐾A</span>
+    </footer>
+  </main>
+</div>
+
+<!-- Modal confirm delete -->
+<div class="modal-overlay" id="modal-delete">
+  <div class="modal">
+    <div class="modal-icon">⚠️</div>
+    <h3>Confirmar exclusão?</h3>
+    <p>Tem certeza que deseja remover este animal do sistema? Esta ação não poderá ser revertida.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('modal-delete')">Cancelar</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">Sim, excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal deleted -->
+<div class="modal-overlay" id="modal-deleted">
+  <div class="modal">
+    <div class="modal-icon">✕</div>
+    <h3>PET excluído</h3>
+    <p>Esta ação não poderá ser revertida.</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="closeModal('modal-deleted')">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script>
+  if (!getLoggedUser() || getLoggedUser().role !== 'admin') window.location.href = '../login.html';
+
+  let localPets = [...PETS_DATA];
+  let currentFilter = 'todos';
+  let petToDelete = null;
+
+  // Stats
+  const statsEl = document.getElementById('pet-stats');
+  statsEl.innerHTML = `
+    <div class="stat-card"><div class="stat-card-icon">🐾</div><div class="stat-card-info"><h4>${localPets.length}</h4><p>Total</p></div></div>
+    <div class="stat-card"><div class="stat-card-icon">✅</div><div class="stat-card-info"><h4>${localPets.filter(p=>p.type==='cachorro').length}</h4><p>Cães</p></div></div>
+    <div class="stat-card"><div class="stat-card-icon">🐈</div><div class="stat-card-info"><h4>${localPets.filter(p=>p.type==='gato').length}</h4><p>Gatos</p></div></div>
+    <div class="stat-card"><div class="stat-card-icon">🏠</div><div class="stat-card-info"><h4>1</h4><p>Adotados</p></div></div>
+  `;
+
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      currentFilter = this.dataset.filter;
+      renderPetsList();
+    });
+  });
+
+  function renderPetsList() {
+    const search = document.getElementById('search-pets').value.toLowerCase();
+    const filtered = localPets.filter(p => {
+      const matchFilter = currentFilter === 'todos' || p.status === currentFilter;
+      const matchSearch = !search || p.name.toLowerCase().includes(search) || p.breed.toLowerCase().includes(search);
+      return matchFilter && matchSearch;
+    });
+
+    const tbody = document.getElementById('pets-tbody');
+    tbody.innerHTML = filtered.map(pet => `
+      <tr>
+        <td>
+          <div class="pet-inline">
+            <div class="pet-inline-avatar"><img src="../../${pet.image}" alt="${pet.name}" onerror="this.style.display='none'"></div>
+            <div class="pet-inline-info">
+              <div class="pet-inline-name">${pet.name}</div>
+              <div class="pet-inline-meta">${pet.breed}</div>
+            </div>
+          </div>
+        </td>
+        <td style="font-size:var(--text-sm)">${pet.type === 'cachorro' ? '🐕 Cão' : '🐈 Gato'}</td>
+        <td style="font-size:var(--text-sm)">${pet.size}</td>
+        <td style="font-size:var(--text-sm)">${pet.age}</td>
+        <td>${statusBadge(pet.status)}</td>
+        <td style="font-size:var(--text-sm)">${pet.registered}</td>
+        <td>
+          <div style="display:flex;gap:4px">
+            <button class="btn btn-sm btn-primary" onclick="window.location.href='../../pages/pet-detalhe.html?id=${pet.id}'">Ver</button>
+            <button class="btn btn-sm btn-ghost" onclick="window.location.href='cadastro-pets.html?id=${pet.id}'">Editar</button>
+            <button class="btn btn-sm btn-danger" onclick="askDelete(${pet.id})">🗑</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function askDelete(id) {
+    petToDelete = id;
+    openModal('modal-delete');
+  }
+
+  function confirmDelete() {
+    localPets = localPets.filter(p => p.id !== petToDelete);
+    closeModal('modal-delete');
+    renderPetsList();
+    openModal('modal-deleted');
+  }
+
+  renderPetsList();
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adoção — ARCA</title>
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, var(--color-primary-bg), #FFF0D0);
+      padding: var(--space-3xl) 0 var(--space-2xl);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header h1 { font-size: var(--h2); }
+    .page-header p { color: var(--color-text-muted); margin-top: var(--space-sm); }
+
+    .filter-area {
+      background: var(--color-surface);
+      border-bottom: 2px solid var(--color-border);
+      padding: var(--space-md) 0;
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 50;
+    }
+    .filter-area-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .filter-area-inner .result-count {
+      margin-left: auto;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .pets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: var(--space-lg);
+      padding: var(--space-3xl) 0;
+    }
+
+    .page-paw-1 { top: 10px; right: 40px; font-size: 100px; opacity: 0.07; transform: rotate(15deg); }
+    .page-paw-2 { bottom: 20px; left: 20px; font-size: 80px; opacity: 0.07; transform: rotate(-20deg); }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--space-3xl);
+      color: var(--color-text-muted);
+    }
+    .empty-state .icon { font-size: 64px; display: block; margin-bottom: var(--space-md); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <a href="../index.html">
+      <span class="logo-text">AR🐾A</span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <a href="adocao.html" class="active">🐾 Adoção</a>
+    <a href="cuidados.html">🏥 Cuidados e atendimentos</a>
+    <a href="contato.html">📞 Contato</a>
+    <a href="quem-somos.html">🏠 Quem somos</a>
+  </div>
+  <div class="navbar-right">
+    <div class="navbar-search">
+      <span>🔍</span>
+      <input type="text" id="search-input" placeholder="Buscar pet..." oninput="filterPets()">
+    </div>
+    <div class="navbar-avatar" id="navbar-avatar">
+      <div class="navbar-avatar-placeholder">👤</div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <span class="paw-bg paw-decoration page-paw-1">🐾</span>
+  <span class="paw-bg paw-decoration page-paw-2">🐾</span>
+  <h1>🐾 Encontre seu companheiro ideal</h1>
+  <p>Todos os nossos animais são vacinados, castrados e prontos para uma nova família</p>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-area">
+  <div class="filter-area-inner">
+    <div class="filter-bar" style="margin:0">
+      <button class="filter-tab active" data-filter="todos">Todos</button>
+      <button class="filter-tab" data-filter="cachorro">🐕 Cães</button>
+      <button class="filter-tab" data-filter="gato">🐈 Gatos</button>
+    </div>
+    <select class="filter-select" id="size-filter" onchange="filterPets()">
+      <option value="">Qualquer porte</option>
+      <option value="Pequeno">Pequeno</option>
+      <option value="Médio">Médio</option>
+      <option value="Grande">Grande</option>
+    </select>
+    <select class="filter-select" id="age-filter" onchange="filterPets()">
+      <option value="">Qualquer idade</option>
+      <option value="filhote">Filhote (até 1 ano)</option>
+      <option value="adulto">Adulto (1–7 anos)</option>
+      <option value="senior">Sênior (+7 anos)</option>
+    </select>
+    <span class="result-count" id="result-count">12 pets encontrados</span>
+  </div>
+</div>
+
+<!-- PETS GRID -->
+<div class="container">
+  <div class="pets-grid" id="pets-grid">
+    <!-- populated by JS -->
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span style="font-family:var(--font-display);font-size:32px;color:var(--color-secondary-dark)">AR🐾A</span>
+      <p style="font-size:var(--text-xs);color:var(--color-secondary);margin-top:8px;line-height:1.5">Animais Resgatados,<br>Cuidados e Acolhidos</p>
+    </div>
+    <div class="footer-col"><h4>Atendimento</h4><a href="#">Suporte à Serra</a><a href="#">Blog pet Nino</a></div>
+    <div class="footer-col"><h4>Contato</h4><p>(27) 00000-0000</p></div>
+    <div class="footer-col"><h4>Parceiros</h4><a href="#">Clínica Veterinária</a></div>
+    <div class="footer-col"><h4>Localização</h4><p>Serra, ES</p></div>
+    <div class="footer-social">
+      <div class="footer-social-icon">📘</div>
+      <div class="footer-social-icon">📷</div>
+      <div class="footer-social-icon">🐦</div>
+      <div class="footer-social-icon">▶️</div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="../assets/js/main.js"></script>
+<script>
+  let currentFilter = 'todos';
+
+  // Setup filter tabs
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      currentFilter = this.dataset.filter;
+      filterPets();
+    });
+  });
+
+  function filterPets() {
+    const search = document.getElementById('search-input').value.toLowerCase();
+    const size = document.getElementById('size-filter').value;
+
+    let filtered = PETS_DATA.filter(pet => {
+      const matchType = currentFilter === 'todos' || pet.type === currentFilter;
+      const matchSearch = !search || pet.name.toLowerCase().includes(search) || pet.breed.toLowerCase().includes(search);
+      const matchSize = !size || pet.size === size;
+      return matchType && matchSearch && matchSize;
+    });
+
+    renderPets(filtered);
+    document.getElementById('result-count').textContent = `${filtered.length} pet${filtered.length !== 1 ? 's' : ''} encontrado${filtered.length !== 1 ? 's' : ''}`;
+  }
+
+  function renderPets(pets) {
+    const grid = document.getElementById('pets-grid');
+    if (pets.length === 0) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+        <span class="icon">🐾</span>
+        <h3>Nenhum pet encontrado</h3>
+        <p>Tente ajustar os filtros de busca</p>
+      </div>`;
+      return;
+    }
+    grid.innerHTML = pets.map(pet => `
+      <div class="card pet-card" onclick="window.location.href='pet-detalhe.html?id=${pet.id}'">
+        <div class="pet-card-avatar" style="width:90px;height:90px">
+          <img src="../${pet.image}" alt="${pet.name}" onerror="this.style.display='none'">
+        </div>
+        <div class="pet-card-name">${pet.name}</div>
+        <div class="pet-card-info">${pet.breed} · ${pet.size}</div>
+        ${statusBadge(pet.status)}
+      </div>
+    `).join('');
+  }
+
+  renderPets(PETS_DATA);
+</script>
+</body>
+</html>
